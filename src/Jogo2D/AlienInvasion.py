@@ -9,7 +9,7 @@ from alien import Alien
 class AlienInvasion:
     """Gerencia o jogo e seus comportamentos."""
 
-    def __init__(self):
+    def __init__(self) -> None:
         """Construtor da classe que inicializa o jogo e cria os recursos básicos"""
         pygame.init()
         self.settings = Settings()
@@ -23,11 +23,11 @@ class AlienInvasion:
 
         self.bg_color = self.settings.bg_color
 
-        self.bullets = pygame.sprite.Group()
+        self.bullets: pygame.sprite.Group[Bullet] = pygame.sprite.Group()
 
-        self.aliens = pygame.sprite.Group()
+        self.aliens: pygame.sprite.Group[Alien] = pygame.sprite.Group()
 
-    def _check_events(self):
+    def _check_events(self) -> None:
         """Responde a eventos de pressionamento de teclas e mouse (fechamento da janela)"""
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
@@ -119,18 +119,18 @@ class AlienInvasion:
         self._update_aliens()
         self._check_ship_collision()
 
-    def create_fleet(self):
+    def create_fleet(self) -> None:
         """Cria uma frota de alienígenas."""
         alien = Alien(self.screen, self.settings)
         alien_width = alien.rect.width
         alien_height = alien.rect.height
         available_space_x = self.settings.screen_width - (2 * alien_width)
-        number_aliens_x = available_space_x // (2 * alien_width)
+        number_aliens_x = int(available_space_x // (2 * alien_width))
         ship_height = self.ship.rect.height
         available_space_y = (
             self.settings.screen_height - (3 * alien_height) - ship_height
         )
-        number_rows = available_space_y // (2 * alien_height)
+        number_rows = int(available_space_y // (2 * alien_height))
 
         for row_number in range(number_rows):
             for alien_number in range(number_aliens_x):

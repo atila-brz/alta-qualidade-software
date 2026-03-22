@@ -14,7 +14,9 @@ class Bullet(pygame.sprite.Sprite):
         self.screen = screen
         self.settings = settings
 
-        self.rect = pygame.Rect(0, 0, settings.bullet_width, settings.bullet_height)
+        self.rect: pygame.Rect = pygame.Rect(
+            0, 0, settings.bullet_width, settings.bullet_height
+        )
         self.rect.midtop = ship.rect.midtop
         self.y = float(self.rect.y)
 
