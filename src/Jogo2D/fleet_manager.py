@@ -6,15 +6,28 @@ from alien import Alien
 class FleetManager:
     """Responsavel por criar e gerenciar a frota de alienigenas."""
 
-    def __init__(self, screen, settings, ship) -> None:
+    def __init__(self, screen, settings, ship, alien_class=Alien) -> None:
         self.screen = screen
         self.settings = settings
         self.ship = ship
+        self.alien_class = alien_class
         self.aliens = pygame.sprite.Group()
+
+    def _create_alien(
+        self, alien_number: int, row_number: int, alien_width: int, alien_height: int
+    ) -> None:
+        """Cria um alienigena e o posiciona na linha."""
+        alien = self.alien_class(self.screen, self.settings)
+        alien_width = alien.rect.width
+        alien.x = alien_width + 2 * alien_width * alien_number
+        alien.rect.x = alien.x
+        alien.y = alien_height + 2 * alien_height * row_number
+        alien.rect.y = alien.y
+        self.aliens.add(alien)
 
     def create_fleet(self) -> None:
         """Cria uma frota de alienigenas."""
-        alien = Alien(self.screen, self.settings)
+        alien = self.alien_class(self.screen, self.settings)
         alien_width = alien.rect.width
         alien_height = alien.rect.height
 
@@ -27,12 +40,7 @@ class FleetManager:
 
         for row_number in range(number_rows):
             for alien_number in range(number_aliens_x):
-                alien = Alien(self.screen, self.settings)
-                alien.x = alien_width + 2 * alien_width * alien_number
-                alien.rect.x = alien.x
-                alien.y = alien_height + 2 * alien_height * row_number
-                alien.rect.y = alien.y
-                self.aliens.add(alien)
+                self._create_alien(alien_number, row_number, alien_width, alien_height)
 
     def _update_aliens(self) -> None:
         """Verifica bordas, atualiza posicoes e checa colisao com a nave."""
