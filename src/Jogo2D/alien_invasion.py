@@ -1,4 +1,6 @@
 import pygame
+from typing import Type
+
 from settings import Settings
 from ship import Ship
 from bullet_manager import BulletManager
@@ -6,12 +8,25 @@ from fleet_manager import FleetManager
 from game_events import GameEventHandler
 from game_renderer import GameRenderer
 from fast_alien import FastAlien
+from interfaces import (
+    BulletManagerProtocol,
+    FleetManagerProtocol,
+    GameEventHandlerProtocol,
+    GameRendererProtocol,
+)
 
 
 class AlienInvasion:
     """Gerencia o jogo e seus comportamentos."""
 
-    def __init__(self) -> None:
+    def __init__(
+        self,
+        bullet_manager_cls: type[BulletManagerProtocol] = BulletManager,
+        fleet_manager_cls: type[FleetManagerProtocol] = FleetManager,
+        event_handler_cls: type[GameEventHandlerProtocol] = GameEventHandler,
+        renderer_cls: type[GameRendererProtocol] = GameRenderer,
+        alien_class: type = FastAlien,
+    ) -> None:
         """Construtor da classe que inicializa o jogo e cria os recursos básicos"""
         pygame.init()
         self.settings = Settings()
@@ -25,12 +40,16 @@ class AlienInvasion:
 
         self.bg_color = self.settings.bg_color
 
-        self.bullet_manager = BulletManager(self.screen, self.settings, self.ship)
-        self.fleet_manager = FleetManager(
-            self.screen, self.settings, self.ship, FastAlien
+        self.bullet_manager: BulletManagerProtocol = bullet_manager_cls(
+            self.screen, self.settings, self.ship
         )
-        self.event_handler = GameEventHandler(self.ship, self.bullet_manager)
-        self.renderer = GameRenderer(
+        self.fleet_manager: FleetManagerProtocol = fleet_manager_cls(
+            self.screen, self.settings, self.ship, alien_class
+        )
+        self.event_handler: GameEventHandlerProtocol = event_handler_cls(
+            self.ship, self.bullet_manager
+        )
+        self.renderer: GameRendererProtocol = renderer_cls(
             self.screen,
             self.bg_color,
             self.ship,

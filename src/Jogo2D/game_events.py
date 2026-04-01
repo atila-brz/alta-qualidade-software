@@ -1,11 +1,15 @@
 import sys
 import pygame
 
+from interfaces import BulletShooterProtocol, ShipMovementProtocol
+
 
 class GameEventHandler:
     """Responsavel apenas por ler e tratar os eventos do teclado/janela."""
 
-    def __init__(self, ship, bullet_manager) -> None:
+    def __init__(
+        self, ship: ShipMovementProtocol, bullet_manager: BulletShooterProtocol
+    ) -> None:
         self.ship = ship
         self.bullet_manager = bullet_manager
 

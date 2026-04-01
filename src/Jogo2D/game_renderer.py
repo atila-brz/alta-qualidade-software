@@ -1,10 +1,19 @@
 import pygame
 
+from interfaces import ShipRenderableProtocol
+
 
 class GameRenderer:
     """Responsavel apenas por desenhar os elementos do jogo na tela."""
 
-    def __init__(self, screen, bg_color, ship, bullets, aliens) -> None:
+    def __init__(
+        self,
+        screen: pygame.Surface,
+        bg_color,
+        ship: ShipRenderableProtocol,
+        bullets: pygame.sprite.Group,
+        aliens: pygame.sprite.Group,
+    ) -> None:
         self.screen = screen
         self.bg_color = bg_color
         self.ship = ship

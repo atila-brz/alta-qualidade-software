@@ -1,11 +1,16 @@
 import pygame
 from bullet import Bullet
+from settings import Settings
+
+from interfaces import ShipPositionProtocol
 
 
 class BulletManager:
     """Responsavel apenas por criar, atualizar e desenhar os projeteis."""
 
-    def __init__(self, screen, settings, ship) -> None:
+    def __init__(
+        self, screen: pygame.Surface, settings: Settings, ship: ShipPositionProtocol
+    ) -> None:
         self.screen = screen
         self.settings = settings
         self.ship = ship
