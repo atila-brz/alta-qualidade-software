@@ -4,7 +4,10 @@ from typing import cast
 
 import pygame
 
-from settings import Settings
+try:
+    from src.Jogo2D.settings import Settings
+except ModuleNotFoundError:
+    from settings import Settings
 
 
 class Ship(pygame.sprite.Sprite):
