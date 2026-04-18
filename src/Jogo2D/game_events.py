@@ -1,7 +1,10 @@
 import sys
 import pygame
 
-from interfaces import BulletShooterProtocol, ShipMovementProtocol
+try:
+    from src.Jogo2D.interfaces import BulletShooterProtocol, ShipMovementProtocol
+except ModuleNotFoundError:
+    from interfaces import BulletShooterProtocol, ShipMovementProtocol
 
 
 class GameEventHandler:
