@@ -1,9 +1,3 @@
-import sys
-from pathlib import Path
-
-if __package__ is None:
-    sys.path.append(str(Path(__file__).resolve().parents[1]))
-
 from app.frameworks.database.memory_database import MemoryDatabase
 from app.adapters.repositories.memory_pedido_repository import MemoryPedidoRepository
 from app.use_cases.criar_pedido import CriarPedido

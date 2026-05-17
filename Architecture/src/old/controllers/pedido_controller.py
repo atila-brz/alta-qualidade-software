@@ -1,5 +1,5 @@
-from Architecture.src.old.models.pedido import Pedido
-from Architecture.src.old.services.pedido_service import PedidoService
+from old.models.pedido import Pedido
+from old.services.pedido_service import PedidoService
 
 
 class PedidoController:

@@ -1,4 +1,4 @@
-from Architecture.src.old.models.pedido import Pedido
+from old.models.pedido import Pedido
 
 
 class PedidoService:

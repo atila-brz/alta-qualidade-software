@@ -1,5 +1,5 @@
-from Architecture.src.old.models.pedido import Pedido
-from Architecture.src.old.database.connection import DatabaseConnection
+from old.models.pedido import Pedido
+from old.database.connection import DatabaseConnection
 
 
 class PedidoRepository:
