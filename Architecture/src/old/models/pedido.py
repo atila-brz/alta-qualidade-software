@@ -1,4 +1,4 @@
-from src.models.desconto import IDesconto
+from Architecture.src.old.models.desconto import IDesconto
 
 
 class Pedido:
